@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋清爽機票監控系統</title>
+    
+    <!-- 引入字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- 引入 Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 頁首 -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i data-lucide="plane"></i>
+                <h1>黃仁蝦機票監控</h1>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="theme-toggle" title="切換深/淺色模式">
+                    <i data-lucide="moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero 查詢區 -->
+        <section class="hero-section">
+            <h2 class="hero-title">即時比價，低價不漏接</h2>
+            <div class="search-panel">
+                <div class="input-group">
+                    <label>出發地</label>
+                    <input type="text" value="台北 (TPE)" readonly class="disabled-input">
+                </div>
+                <div class="input-group">
+                    <label>目的地</label>
+                    <select id="destination">
+                        <option value="oka">沖繩 (OKA)</option>
+                        <option value="fuk">福岡 (FUK)</option>
+                        <option value="osa">大阪 (OSA)</option>
+                        <option value="tyo">東京 (TYO)</option>
+                        <option value="sel">首爾 (SEL)</option>
+                        <option value="pus">釜山 (PUS)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>出發日</label>
+                    <input type="date" id="depart-date">
+                </div>
+                <div class="input-group">
+                    <label>回程日</label>
+                    <input type="date" id="return-date">
+                </div>
+                <div class="input-group">
+                    <label>監控門檻 (TWD)</label>
+                    <input type="number" id="threshold" value="10000" step="500">
+                </div>
+                <div class="action-group">
+                    <button class="btn btn-primary" id="search-btn">
+                        <i data-lucide="search"></i> 立即查詢
+                    </button>
+                    <button class="btn btn-secondary" id="monitor-btn">
+                        <i data-lucide="radar"></i> 啟動監控
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 狀態列 -->
+        <div class="status-bar" id="status-bar">
+            <div class="status-indicator">
+                <span class="status-dot stopped" id="status-dot"></span>
+                <span id="status-text">系統待命中</span>
+            </div>
+            <div class="status-info">
+                <span>上次查詢：<span id="last-update">--:--</span></span>
+            </div>
+        </div>
+
+        <!-- 內容區（兩欄） -->
+        <div class="dashboard-grid">
+            
+            <!-- 左欄：趨勢圖與表格 -->
+            <div class="main-panel">
+                <div class="card chart-card">
+                    <h3><i data-lucide="line-chart"></i> 價格趨勢</h3>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card table-card mt-4">
+                    <h3><i data-lucide="list"></i> 近期比價</h3>
+                    <table class="price-table">
+                        <thead>
+                            <tr>
+                                <th>日期區間</th>
+                                <th class="text-right">價格 (TWD)</th>
+                                <th>狀態</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- JS 動態插入 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 右欄：最低價與推播 -->
+            <div class="side-panel">
+                <div class="price-card" id="best-price-card">
+                    <div class="badge">最低價</div>
+                    <div class="price-display">
+                        <span class="currency">TWD</span>
+                        <span class="amount" id="best-price">--</span>
+                    </div>
+                    <div class="route-info" id="route-info">請先執行查詢</div>
+                    <div class="savings" id="savings-info">等待資料...</div>
+                </div>
+
+                <div class="card settings-card mt-4">
+                    <h3><i data-lucide="send"></i> 回報設定</h3>
+                    <div class="settings-form">
+                        <div class="input-group">
+                            <label>Telegram Bot Token</label>
+                            <input type="password" id="tg-token" placeholder="輸入您的 Bot Token">
+                        </div>
+                        <div class="input-group mt-2">
+                            <label>Chat ID</label>
+                            <input type="text" id="tg-chat-id" placeholder="輸入接收者 Chat ID">
+                        </div>
+                        <button class="btn btn-ghost mt-3 w-full" id="test-tg-btn">測試推播</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>資料來源模擬 | 黃仁蝦機票監控 海洋清爽版 v1.0</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
